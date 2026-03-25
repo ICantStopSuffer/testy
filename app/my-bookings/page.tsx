@@ -309,7 +309,6 @@ export default function MyBookingsPage() {
                 className="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition-shadow"
               >
                 <div className="md:flex">
-                  {/* Image */}
                   <div className="md:w-1/3">
                     <img
                       src="https://mayak-samara.ru/upload/iblock/cf2/4zttqk4qw6n27o28zh63zohegz0pcc6e.jpg"
@@ -318,7 +317,6 @@ export default function MyBookingsPage() {
                     />
                   </div>
 
-                  {/* Details */}
                   <div className="p-6 md:w-2/3">
                     <div className="flex justify-between items-start">
                       <div>
@@ -416,22 +414,6 @@ export default function MyBookingsPage() {
                       </div>
                     )}
                     
-                    {booking.status === 'confirmed' && new Date(booking.check_out) >= new Date() && (
-                        <button
-                        onClick={() => {
-                            // Открыть модальное окно отмены
-                            const confirmCancel = window.confirm('Вы уверены, что хотите отменить бронирование?');
-                            if (confirmCancel) {
-                            fetch(`/api/bookings/${booking.id}`, { method: 'DELETE' })
-                                .then(() => fetchBookings())
-                                .catch(console.error);
-                            }
-                        }}
-                        className="text-red-600 hover:text-red-900"
-                        >
-                        Отменить
-                        </button>
-                    )}
 
                     {booking.status === 'cancelled' && booking.cancellation_fee && booking.cancellation_fee > 0 && (
                       <div className="mt-4 p-3 bg-red-50 rounded-md">
